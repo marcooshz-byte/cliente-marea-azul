@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 110" width="340" height="110" role="img" aria-label="Chiringuito Marea Azul">
+  <defs>
+    <clipPath id="circ"><circle cx="55" cy="55" r="40"/></clipPath>
+  </defs>
+  <!-- Isotipo: sol + olas dentro de un círculo -->
+  <circle cx="55" cy="55" r="40" fill="#F4E9D8"/>
+  <g clip-path="url(#circ)">
+    <circle cx="55" cy="44" r="16" fill="#E8743B"/>
+    <path d="M15 64 q10 -9 20 0 t20 0 t20 0 t20 0 v40 H15 Z" fill="#0A6E8C"/>
+    <path d="M15 76 q10 -9 20 0 t20 0 t20 0 t20 0 v30 H15 Z" fill="#0A8AAE" opacity="0.85"/>
+  </g>
+  <circle cx="55" cy="55" r="40" fill="none" stroke="#0A6E8C" stroke-width="3"/>
+  <!-- Logotipo -->
+  <text x="112" y="52" font-family="'Playfair Display', Georgia, serif" font-size="30" font-weight="700" fill="#0A6E8C">Marea <tspan fill="#E8743B" font-style="italic">Azul</tspan></text>
+  <text x="113" y="74" font-family="Montserrat, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#5A6B72">CHIRINGUITO · MARBELLA</text>
+</svg>

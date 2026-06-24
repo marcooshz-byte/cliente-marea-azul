@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta · Chiringuito Marea Azul</title>
+<meta name="description" content="Carta con alérgenos del Chiringuito Marea Azul, Marbella.">
+<link rel="canonical" href="https://marcooshz-byte.github.io/cliente-marea-azul/carta.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230A6E8C'/%3E%3Ccircle cx='50' cy='42' r='18' fill='%23E8743B'/%3E%3Cpath d='M6 62 q12 -10 24 0 t24 0 t24 0 t24 0 v40 H6 Z' fill='%23F4E9D8'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--azul:#0A6E8C;--arena:#F4E9D8;--coral:#E8743B;--tinta:#0c2a33;--gris:#5A6B72}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',sans-serif;background:var(--arena);color:var(--tinta);line-height:1.6}
+  .top{background:var(--azul);color:var(--arena);text-align:center;padding:34px 20px 28px}
+  .top svg{height:84px;width:auto}
+  .top p{font-size:.85rem;letter-spacing:2px;opacity:.85;margin-top:6px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 18px}
+  .filtros{position:sticky;top:0;background:var(--arena);padding:18px 0 10px;z-index:10;border-bottom:1px solid #e3d6bf}
+  .filtros .lbl{font-size:.78rem;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.8rem;padding:7px 13px;border-radius:30px;border:1.5px solid var(--azul);color:var(--azul);background:transparent;cursor:pointer;transition:.2s;font-family:inherit}
+  .chip.active{background:var(--coral);border-color:var(--coral);color:#fff}
+  .hint{font-size:.76rem;color:var(--gris);margin-top:8px}
+  .cat-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--azul);margin:34px 0 14px;border-bottom:2px solid var(--coral);padding-bottom:6px;display:inline-block}
+  .dish{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:12px;box-shadow:0 4px 16px rgba(12,42,51,.05);transition:.25s}
+  .dish.hide{display:none}
+  .dish-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .dish-head h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--tinta)}
+  .price{font-family:'Playfair Display',serif;font-weight:700;color:var(--coral);white-space:nowrap}
+  .desc{color:var(--gris);font-size:.92rem;margin:6px 0 10px}
+  .alg{display:flex;flex-wrap:wrap;gap:6px}
+  .alg span{font-size:.72rem;background:var(--arena);color:var(--azul);padding:4px 9px;border-radius:20px;font-weight:500}
+  .aviso{background:#fff5ec;border:1px solid #f3d6bf;color:#9a5a2a;font-size:.82rem;padding:14px 16px;border-radius:12px;margin:30px 0 10px}
+  footer{text-align:center;padding:30px 20px 50px;color:var(--gris);font-size:.8rem}
+  .leyenda{font-size:.78rem;color:var(--gris);margin-top:24px;text-align:center;line-height:1.9}
+</style>
+</head>
+<body>
+  <div class="top">
+    <svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="55" r="40" fill="#F4E9D8"/><circle cx="55" cy="44" r="16" fill="#E8743B"/><path d="M15 64 q10 -9 20 0 t20 0 t20 0 t20 0 v40 H15 Z" fill="#0A6E8C"/><circle cx="55" cy="55" r="40" fill="none" stroke="#F4E9D8" stroke-width="3"/><text x="112" y="52" font-family="Playfair Display,serif" font-size="30" font-weight="700" fill="#F4E9D8">Marea <tspan fill="#E8743B" font-style="italic">Azul</tspan></text><text x="113" y="74" font-family="Montserrat,sans-serif" font-size="11" letter-spacing="3" fill="#CFE3EA">CHIRINGUITO · MARBELLA</text></svg>
+    <p>NUESTRA CARTA</p>
+  </div>
+
+  <div class="wrap">
+    <div class="filtros">
+      <div class="lbl">Ocultar platos con alérgeno</div>
+      <div class="chips" id="chips"></div>
+      <div class="hint">Toca un alérgeno para ocultar los platos que lo contienen.</div>
+    </div>
+
+    <div id="menu"></div>
+
+    <div class="aviso">⚠️ Alérgenos orientativos (negocio de demostración). El restaurante debe confirmarlos antes de la publicación legal del menú. Si tienes alergias, consúltanos siempre.</div>
+    <div class="leyenda">Información de alérgenos según el Reglamento (UE) 1169/2011.</div>
+  </div>
+
+  <footer>Chiringuito Marea Azul · Paseo Marítimo s/n, Playa de Nagüeles · Marbella</footer>
+
+<script>
+  const platos=[
+    {cat:"De la brasa",n:"Espeto de sardinas",d:"Seis sardinas frescas ensartadas en caña y asadas a la leña sobre la barca.",p:"8,50 €",a:["Pescado"]},
+    {cat:"Arroces",n:"Arroz del señoret",d:"Arroz meloso de marisco pelado: gamba, sepia y rape. Mínimo 2 personas.",p:"19,90 €",a:["Crustáceos","Moluscos","Pescado"]},
+    {cat:"Pescaíto",n:"Fritura malagueña",d:"Boquerón, calamar, puntillitas y rosada con su harina de fritura.",p:"14,00 €",a:["Pescado","Moluscos","Gluten"]},
+    {cat:"Para compartir",n:"Gambas al pil-pil",d:"Gambas peladas al ajillo con guindilla y aceite de oliva virgen extra.",p:"12,50 €",a:["Crustáceos"]},
+    {cat:"Frescas",n:"Ensalada de tomate, huevo y melva",d:"Tomate de la huerta, cebolleta, melva de barril y huevo cocido.",p:"9,50 €",a:["Pescado","Huevos"]},
+    {cat:"Postres",n:"Tarta de queso del chiringuito",d:"Cremosa, horneada a baja temperatura, con coulis de frutos rojos.",p:"5,50 €",a:["Lácteos","Huevos","Gluten"]}
+  ];
+  const orden=["De la brasa","Arroces","Pescaíto","Para compartir","Frescas","Postres"];
+  const menu=document.getElementById('menu');
+  orden.forEach(cat=>{
+    const items=platos.filter(p=>p.cat===cat);
+    if(!items.length)return;
+    const h=document.createElement('div');h.innerHTML=`<div class="cat-title">${cat}</div>`;menu.appendChild(h);
+    items.forEach(p=>{
+      const el=document.createElement('div');el.className='dish';el.dataset.alg=p.a.join('|');
+      el.innerHTML=`<div class="dish-head"><h3>${p.n}</h3><span class="price">${p.p}</span></div><div class="desc">${p.d}</div><div class="alg">${p.a.map(x=>`<span>${x}</span>`).join('')}</div>`;
+      menu.appendChild(el);
+    });
+  });
+  const todos=[...new Set(platos.flatMap(p=>p.a))].sort();
+  const chips=document.getElementById('chips');const activos=new Set();
+  todos.forEach(al=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=al;
+    b.onclick=()=>{b.classList.toggle('active');activos.has(al)?activos.delete(al):activos.add(al);aplica();};
+    chips.appendChild(b);
+  });
+  function aplica(){
+    document.querySelectorAll('.dish').forEach(d=>{
+      const a=d.dataset.alg.split('|');
+      d.classList.toggle('hide',[...activos].some(x=>a.includes(x)));
+    });
+  }
+</script>
+</body>
+</html>

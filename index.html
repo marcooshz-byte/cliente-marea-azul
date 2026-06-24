@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chiringuito Marea Azul · Pescaíto y arroces frente al mar · Marbella</title>
+<meta name="description" content="Chiringuito familiar en la playa de Marbella desde 2009. Espetos a la leña, arroces de marisco y cócteles al atardecer. Cocina ininterrumpida frente al mar.">
+<link rel="canonical" href="https://marcooshz-byte.github.io/cliente-marea-azul/">
+<meta property="og:title" content="Chiringuito Marea Azul · Marbella">
+<meta property="og:description" content="Pescaíto a la leña, arroces de marisco y cócteles al atardecer, con los pies en la arena.">
+<meta property="og:type" content="restaurant">
+<meta property="og:url" content="https://marcooshz-byte.github.io/cliente-marea-azul/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230A6E8C'/%3E%3Ccircle cx='50' cy='42' r='18' fill='%23E8743B'/%3E%3Cpath d='M6 62 q12 -10 24 0 t24 0 t24 0 t24 0 v40 H6 Z' fill='%23F4E9D8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0A6E8C; --azul-claro:#0A8AAE; --arena:#F4E9D8; --coral:#E8743B;
+    --tinta:#0c2a33; --gris:#5A6B72; --blanco:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.65;overflow-x:hidden}
+  h1,h2,h3{font-family:'Playfair Display',serif;letter-spacing:-.02em;line-height:1.1}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .em{font-style:italic;color:var(--coral)}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-block;padding:15px 30px;border-radius:50px;font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;border:2px solid transparent}
+  .btn-solid{background:var(--arena);color:var(--azul)}
+  .btn-solid:hover{background:#fff;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--arena);border-color:rgba(244,233,216,.5)}
+  .btn-ghost:hover{border-color:var(--arena)}
+  .btn-coral{background:var(--coral);color:#fff}
+  .btn-coral:hover{background:#d5632c;transform:translateY(-2px)}
+
+  /* NAV */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:14px 0}
+  header.scrolled{background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(12,42,51,.08)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .nav .logo svg{height:46px;width:auto;display:block}
+  .nav.dark .logo .light-only{display:block}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{font-size:.9rem;font-weight:500;color:var(--arena);transition:.2s}
+  header.scrolled .navlinks a{color:var(--tinta)}
+  .navlinks a:hover{color:var(--coral)}
+  .navlinks .btn{padding:11px 22px}
+  header.scrolled .nav .logo .dark-logo{display:block}
+  header.scrolled .nav .logo .light-logo{display:none}
+  .nav .logo .dark-logo{display:none}
+  .nav .logo .light-logo{display:block}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:26px;height:2px;background:var(--arena);transition:.3s}
+  header.scrolled .burger span{background:var(--tinta)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:var(--arena);
+    background:linear-gradient(rgba(8,40,52,.62),rgba(8,40,52,.78)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1950&q=80') center/cover fixed}
+  .hero-tag{font-size:.8rem;letter-spacing:4px;font-weight:600;color:var(--arena);opacity:.9;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.8rem);font-weight:800;max-width:14ch;margin-bottom:22px}
+  .hero p.sub{font-size:clamp(1.05rem,2vw,1.3rem);max-width:46ch;opacity:.92;margin-bottom:34px;font-weight:300}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+  .badges{display:flex;gap:26px;flex-wrap:wrap}
+  .badge{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:500}
+  .badge .ic{font-size:1.2rem}
+  .rating-chip{position:absolute;right:24px;bottom:34px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(244,233,216,.3);padding:10px 18px;border-radius:50px;font-size:.9rem;font-weight:600}
+
+  section{padding:96px 0}
+  .eyebrow{color:var(--coral);font-weight:700;letter-spacing:3px;font-size:.78rem;text-transform:uppercase;margin-bottom:12px}
+  .sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:18px;color:var(--azul)}
+  .sec-intro{max-width:60ch;color:var(--gris);margin-bottom:54px;font-size:1.05rem}
+
+  /* ESPECIALIDADES */
+  .esp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+  .esp-card{background:#fff;border:1px solid #eee;border-radius:18px;padding:32px;transition:.3s;position:relative;overflow:hidden}
+  .esp-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(12,42,51,.1);border-color:transparent}
+  .esp-num{font-family:'Playfair Display',serif;font-size:1rem;color:var(--coral);font-weight:700;opacity:.65}
+  .esp-card h3{font-size:1.45rem;margin:8px 0 10px;color:var(--azul)}
+  .esp-card p{color:var(--gris);font-size:.95rem;margin-bottom:20px}
+  .esp-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f0f0;padding-top:16px}
+  .esp-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--tinta)}
+  .esp-tag{font-size:.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--azul);background:var(--arena);padding:5px 12px;border-radius:30px}
+
+  /* CATEGORIAS */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .cat{position:relative;height:280px;border-radius:18px;overflow:hidden}
+  .cat img{width:100%;height:100%;object-fit:cover;transition:.5s}
+  .cat:hover img{transform:scale(1.08)}
+  .cat span{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(8,40,52,.85));color:var(--arena);font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
+
+  /* BANDA */
+  .banda{padding:120px 0;color:var(--arena);text-align:center;
+    background:linear-gradient(rgba(8,40,52,.7),rgba(8,40,52,.7)),url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1950&q=80') center/cover fixed}
+  .banda h2{font-size:clamp(1.8rem,4vw,3rem);max-width:20ch;margin:0 auto;font-weight:700}
+
+  /* HISTORIA */
+  .historia{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .historia img{width:100%;border-radius:20px;height:460px;object-fit:cover}
+  .historia .eyebrow{margin-bottom:12px}
+  .historia p{color:var(--gris);margin-bottom:18px}
+
+  /* TESTIMONIOS */
+  .testi-sec{background:var(--arena)}
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .testi{background:#fff;border-radius:18px;padding:32px}
+  .stars{color:#f5b301;margin-bottom:14px;letter-spacing:2px}
+  .testi p{font-style:italic;color:var(--tinta);margin-bottom:18px}
+  .testi .who{font-weight:600;color:var(--azul);font-size:.92rem}
+
+  /* CONTACTO */
+  .cont-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+  .cont-info h3{color:var(--azul);font-size:1.9rem;margin-bottom:22px}
+  .cont-line{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+  .cont-line .ic{font-size:1.3rem;color:var(--coral)}
+  .cont-line b{display:block;color:var(--tinta)}
+  .cont-line span{color:var(--gris);font-size:.95rem}
+  form{background:#fff;border:1px solid #eee;border-radius:20px;padding:34px}
+  form label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--tinta)}
+  form input,form select,form textarea{width:100%;padding:13px 15px;border:1px solid #ddd;border-radius:10px;margin-bottom:18px;font-family:inherit;font-size:.95rem}
+  form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--azul)}
+  .ok-msg{display:none;background:#e7f6ee;color:#1c7a47;padding:14px;border-radius:10px;font-size:.92rem;text-align:center;font-weight:500}
+
+  /* FOOTER */
+  footer{background:var(--tinta);color:var(--arena);padding:64px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer .logo svg{height:54px}
+  footer h4{font-family:'Montserrat';font-size:.8rem;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:18px}
+  footer a,footer p{display:block;color:var(--arena);opacity:.85;font-size:.92rem;margin-bottom:10px}
+  footer a:hover{opacity:1;color:var(--coral)}
+  .foot-bottom{border-top:1px solid rgba(244,233,216,.15);padding-top:24px;text-align:center;font-size:.82rem;opacity:.6}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:.7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .navlinks{position:fixed;top:0;right:-100%;height:100vh;width:75%;background:var(--azul);flex-direction:column;justify-content:center;gap:26px;transition:.35s;z-index:60}
+    .navlinks.open{right:0}
+    .navlinks a{color:var(--arena);font-size:1.1rem}
+    header.scrolled .navlinks a{color:var(--arena)}
+    .burger{display:flex;z-index:61}
+    .historia,.cont-grid{grid-template-columns:1fr;gap:34px}
+    .historia img{height:300px}
+    .hero{background-attachment:scroll}.banda{background-attachment:scroll}
+    .rating-chip{position:static;display:inline-block;margin-top:24px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#inicio" class="logo" aria-label="Inicio">
+      <span class="light-logo"><svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="55" r="40" fill="#0A6E8C"/><circle cx="55" cy="44" r="16" fill="#E8743B"/><path d="M15 64 q10 -9 20 0 t20 0 t20 0 t20 0 v40 H15 Z" fill="#F4E9D8"/><circle cx="55" cy="55" r="40" fill="none" stroke="#F4E9D8" stroke-width="3"/><text x="112" y="52" font-family="Playfair Display,serif" font-size="30" font-weight="700" fill="#F4E9D8">Marea <tspan fill="#E8743B" font-style="italic">Azul</tspan></text><text x="113" y="74" font-family="Montserrat,sans-serif" font-size="11" letter-spacing="3" fill="#CFE3EA">CHIRINGUITO · MARBELLA</text></svg></span>
+      <span class="dark-logo"><svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="55" r="40" fill="#F4E9D8"/><circle cx="55" cy="44" r="16" fill="#E8743B"/><path d="M15 64 q10 -9 20 0 t20 0 t20 0 t20 0 v40 H15 Z" fill="#0A6E8C"/><circle cx="55" cy="55" r="40" fill="none" stroke="#0A6E8C" stroke-width="3"/><text x="112" y="52" font-family="Playfair Display,serif" font-size="30" font-weight="700" fill="#0A6E8C">Marea <tspan fill="#E8743B" font-style="italic">Azul</tspan></text><text x="113" y="74" font-family="Montserrat,sans-serif" font-size="11" letter-spacing="3" fill="#5A6B72">CHIRINGUITO · MARBELLA</text></svg></span>
+    </a>
+    <nav class="navlinks" id="menu">
+      <a href="#especialidades">Carta</a>
+      <a href="#historia">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a href="https://marcooshz-byte.github.io/cliente-marea-azul/carta.html" class="btn btn-coral">Ver carta</a>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <p class="hero-tag">MARBELLA · COSTA DEL SOL</p>
+    <h1>El mar, la <span class="em">leña</span> y la mesa puesta</h1>
+    <p class="sub">Chiringuito familiar desde 2009. Pescaíto a la brasa, arroces de marisco y cócteles cuando cae el sol, con los pies en la arena.</p>
+    <div class="hero-cta">
+      <a href="https://marcooshz-byte.github.io/cliente-marea-azul/carta.html" class="btn btn-solid">Ver la carta</a>
+      <a href="#contacto" class="btn btn-ghost">Reservar mesa</a>
+    </div>
+    <div class="badges">
+      <div class="badge"><span class="ic">🔥</span> Espetos a la leña</div>
+      <div class="badge"><span class="ic">🐟</span> Pescado de lonja diario</div>
+      <div class="badge"><span class="ic">🌅</span> Atardeceres frente al mar</div>
+    </div>
+  </div>
+  <div class="rating-chip">★ 4,9 en Google</div>
+</section>
+
+<section id="especialidades">
+  <div class="wrap">
+    <p class="eyebrow reveal">Nuestra cocina</p>
+    <h2 class="sec-title reveal">Lo que sale de la <span class="em">brasa</span></h2>
+    <p class="sec-intro reveal">Producto del día, fuego de leña y recetas de toda la vida. Esto es una muestra: la carta completa cambia con lo que trae la lonja.</p>
+    <div class="esp-grid">
+      <div class="esp-card reveal"><div class="esp-num">01</div><h3>Espeto de sardinas</h3><p>Seis sardinas frescas ensartadas en caña y asadas a la leña sobre la barca.</p><div class="esp-foot"><span class="esp-price">8,50 €</span><span class="esp-tag">De la brasa</span></div></div>
+      <div class="esp-card reveal"><div class="esp-num">02</div><h3>Arroz del señoret</h3><p>Arroz meloso de marisco pelado: gamba, sepia y rape. Mínimo 2 personas.</p><div class="esp-foot"><span class="esp-price">19,90 €</span><span class="esp-tag">Arroces</span></div></div>
+      <div class="esp-card reveal"><div class="esp-num">03</div><h3>Fritura malagueña</h3><p>Boquerón, calamar, puntillitas y rosada con su harina de fritura.</p><div class="esp-foot"><span class="esp-price">14,00 €</span><span class="esp-tag">Pescaíto</span></div></div>
+      <div class="esp-card reveal"><div class="esp-num">04</div><h3>Gambas al pil-pil</h3><p>Gambas peladas al ajillo con guindilla y aceite de oliva virgen extra.</p><div class="esp-foot"><span class="esp-price">12,50 €</span><span class="esp-tag">Compartir</span></div></div>
+      <div class="esp-card reveal"><div class="esp-num">05</div><h3>Ensalada de melva</h3><p>Tomate de la huerta, cebolleta, melva de barril y huevo cocido.</p><div class="esp-foot"><span class="esp-price">9,50 €</span><span class="esp-tag">Frescas</span></div></div>
+      <div class="esp-card reveal"><div class="esp-num">06</div><h3>Tarta de queso</h3><p>Cremosa, horneada a baja temperatura, con coulis de frutos rojos.</p><div class="esp-foot"><span class="esp-price">5,50 €</span><span class="esp-tag">Postres</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cat-grid">
+      <div class="cat reveal"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80" alt="Arroz de marisco"><span>Arroces</span></div>
+      <div class="cat reveal"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="Pescaíto frito"><span>Pescaíto</span></div>
+      <div class="cat reveal"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Cócteles al atardecer"><span>Cócteles</span></div>
+      <div class="cat reveal"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80" alt="Postres caseros"><span>Postres</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="banda">
+  <div class="wrap"><h2>"El mejor ingrediente es la playa que tienes delante"</h2></div>
+</section>
+
+<section id="historia">
+  <div class="wrap historia">
+    <div class="reveal">
+      <p class="eyebrow">Nuestra historia</p>
+      <h2 class="sec-title">Tres generaciones <span class="em">a pie de orilla</span></h2>
+      <p>Lo que empezó en 2009 como un puesto de espetos en la arena es hoy un chiringuito familiar con los pies en el agua. La misma familia, la misma playa, el mismo fuego de leña.</p>
+      <p>Cada mañana bajamos a la lonja y montamos la carta con lo que ha entrado. Si no hay buen pescado, no lo ponemos. Así de simple, así de bueno.</p>
+      <a href="#contacto" class="btn btn-coral" style="margin-top:10px">Ven a vernos</a>
+    </div>
+    <img class="reveal" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1000&q=80" alt="Cocina del chiringuito">
+  </div>
+</section>
+
+<section class="testi-sec" id="opiniones">
+  <div class="wrap">
+    <p class="eyebrow reveal">Lo que dicen</p>
+    <h2 class="sec-title reveal">Clientes que <span class="em">repiten</span></h2>
+    <div class="testi-grid">
+      <!-- DEMO: testimonios ficticios, sustituir por reseñas reales -->
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"El espeto de sardinas mejor que he comido en la Costa del Sol. Y el atardecer desde la terraza, de postal."</p><div class="who">Carlos Medina</div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Arroz del señoret espectacular y trato de diez. Venimos cada verano sin falta."</p><div class="who">Marta Ruiz</div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p>"Pescado fresquísimo, precio justo y los pies en la arena. ¿Qué más se puede pedir?"</p><div class="who">Javier Ortega</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap cont-grid">
+    <div class="cont-info reveal">
+      <p class="eyebrow">Contacto</p>
+      <h3>Te guardamos sitio</h3>
+      <div class="cont-line"><span class="ic">📍</span><div><b>Dónde estamos</b><span>Paseo Marítimo s/n, Playa de Nagüeles · 29602 Marbella</span></div></div>
+      <div class="cont-line"><span class="ic">🕒</span><div><b>Horario</b><span>Lun–Jue 12:00–24:00 · Vie–Sáb 12:00–01:30 · Dom 12:00–24:00</span></div></div>
+      <div class="cont-line"><span class="ic">📞</span><div><b>Teléfono</b><span>+34 600 000 000 <!-- DEMO: sustituir por teléfono real --></span></div></div>
+      <div class="cont-line"><span class="ic">✉️</span><div><b>Email</b><span>hola@chiringuitomareaazul.es <!-- DEMO: sustituir por email real --></span></div></div>
+      <div class="cont-line"><span class="ic">📸</span><div><b>Síguenos</b><span>@chiringuitomareaazul <!-- DEMO --></span></div></div>
+    </div>
+    <form onsubmit="return enviar(event)">
+      <label>Nombre</label><input required placeholder="Tu nombre">
+      <label>Teléfono</label><input required placeholder="Para confirmarte la reserva">
+      <label>¿Qué necesitas?</label>
+      <select>
+        <option>Reservar mesa</option>
+        <option>Evento o grupo grande</option>
+        <option>Consulta sobre la carta</option>
+        <option>Otra cosa</option>
+      </select>
+      <label>Mensaje</label><textarea rows="3" placeholder="Día, hora y nº de personas"></textarea>
+      <button type="submit" class="btn btn-coral" style="width:100%">Enviar</button>
+      <div class="ok-msg" id="ok">¡Gracias! Te contestamos enseguida. 🌊</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><svg viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="55" r="40" fill="#0A6E8C"/><circle cx="55" cy="44" r="16" fill="#E8743B"/><path d="M15 64 q10 -9 20 0 t20 0 t20 0 t20 0 v40 H15 Z" fill="#F4E9D8"/><circle cx="55" cy="55" r="40" fill="none" stroke="#F4E9D8" stroke-width="3"/><text x="112" y="52" font-family="Playfair Display,serif" font-size="30" font-weight="700" fill="#F4E9D8">Marea <tspan fill="#E8743B" font-style="italic">Azul</tspan></text><text x="113" y="74" font-family="Montserrat,sans-serif" font-size="11" letter-spacing="3" fill="#CFE3EA">CHIRINGUITO · MARBELLA</text></svg></div>
+        <p style="margin-top:16px;max-width:34ch">Pescaíto a la leña, arroces de marisco y atardeceres frente al mar. Playa de Nagüeles, Marbella.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <a href="#especialidades">Carta</a>
+        <a href="#historia">Nosotros</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div>
+        <h4>Visítanos</h4>
+        <p>Paseo Marítimo s/n<br>Playa de Nagüeles · Marbella</p>
+        <p>Lun–Dom · 12:00–24:00</p>
+        <a href="https://marcooshz-byte.github.io/cliente-marea-azul/carta.html">Carta digital</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> Chiringuito Marea Azul · Marbella · Web por digitaliza.marbella</div>
+  </div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>60));
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.onclick=()=>menu.classList.toggle('open');
+  menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  function enviar(e){e.preventDefault();e.target.querySelector('#ok').style.display='block';e.target.querySelectorAll('input,select,textarea,button[type=submit]').forEach(x=>x.style.display='none');return false;}
+</script>
+</body>
+</html>
